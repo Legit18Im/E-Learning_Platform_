@@ -11,7 +11,7 @@ Each member was responsible for a specific module — including backend, fronten
 
 | Name | Role | Responsibilities |
 |------|------|------------------|
-| Member 1 | **Team Lead** | Project planning, overall architecture, and version control |
+| MD Hassan | **Team Lead** | Project planning, overall architecture, and version control |
 | Member 2 | **Frontend Developer** | UI design, HTML/CSS templates, and responsive layout |
 | Member 3 | **UI/UX Designer** | Interface design, color scheme, and visual consistency |
 | **Jay Shahapurakar ** | **Backend Developer** | Django setup, models, authentication, and database management |
