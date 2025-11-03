@@ -12,11 +12,11 @@ Each member was responsible for a specific module — including backend, fronten
 | Name | Role | Responsibilities |
 |------|------|------------------|
 | MD Hassan | **Team Lead** | Project planning, overall architecture, and version control |
-| Member 2 | **Frontend Developer** | UI design, HTML/CSS templates, and responsive layout |
-| Member 3 | **UI/UX Designer** | Interface design, color scheme, and visual consistency |
+| Shivani | **Frontend Developer** | UI design, HTML/CSS templates, and responsive layout |
+| Kiran | **UI/UX Designer** | Interface design, color scheme, and visual consistency |
 | Jay Shahapurakar  | **Backend Developer** | Django setup, models, authentication, and database management |
-| Member 5 | **Database Engineer** | Schema design, migrations, and admin configuration |
-| Member 6 | **Tester & Documentation** | QA testing, bug reporting, and README/document preparation |
+| Mahesh | **Database Engineer** | Schema design, migrations, and admin configuration |
+| Kathiravan | **Tester & Documentation** | QA testing, bug reporting, and README/document preparation |
 
 ---
 
