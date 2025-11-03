@@ -14,7 +14,7 @@ Each member was responsible for a specific module — including backend, fronten
 | MD Hassan | **Team Lead** | Project planning, overall architecture, and version control |
 | Member 2 | **Frontend Developer** | UI design, HTML/CSS templates, and responsive layout |
 | Member 3 | **UI/UX Designer** | Interface design, color scheme, and visual consistency |
-| **Jay Shahapurakar ** | **Backend Developer** | Django setup, models, authentication, and database management |
+| Jay Shahapurakar  | **Backend Developer** | Django setup, models, authentication, and database management |
 | Member 5 | **Database Engineer** | Schema design, migrations, and admin configuration |
 | Member 6 | **Tester & Documentation** | QA testing, bug reporting, and README/document preparation |
 
@@ -321,6 +321,6 @@ python manage.py runserver
 This project provided a real-world experience of working in a team-based Django web development environment.
 It strengthened our collaboration, understanding of backend systems, and ability to connect frontend and backend effectively.
 
-💬 Developed collaboratively by Team E-Learn with special focus on Backend Development by Jay Shahapurakar.
+
 
 ---
