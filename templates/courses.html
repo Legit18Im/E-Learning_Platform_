@@ -1,0 +1,209 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning | Courses</title>
+    <link rel="stylesheet" href="{% static 'css/course.css' %}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🎓 E-Learning Courses</h1>
+        <nav>
+            <a href="{% url 'home' %}">Home</a> |
+            <a href="{% url 'courses' %}">Courses</a> |
+            <a href="{% url 'about' %}">About</a> |
+            <a href="{% url 'contact' %}">Contact</a> |
+            <a href="{% url 'login' %}">Login</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- 🎥 Uploaded Courses (from database) -->
+        <section class="domain">
+            <h2>🎥 Uploaded Courses</h2>
+            <div class="videos">
+                {% for c in courses %}
+                    <div class="video-card">
+                        {% if c.video %}
+                            <video width="350" height="220" controls>
+                                <source src="{{ c.video.url }}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        {% else %}
+                            <p>No video uploaded.</p>
+                        {% endif %}
+                        <h3>{{ c.title }}</h3>
+                        <p>{{ c.description }}</p>
+                        <p><strong>Instructor:</strong> {{ c.instructor }}</p>
+                        <p><strong>Price:</strong> ₹{{ c.price }}</p>
+                    </div>
+                {% empty %}
+                    <p>No uploaded courses yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- 💻 Frontend / Full Stack -->
+        <section class="domain">
+            <h2>💻 Frontend / Full Stack</h2>
+            <div class="videos">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/pQN-pnXPaVg?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>HTML & CSS Full Course</h3>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/UB1O30fR-EE?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>JavaScript Crash Course</h3>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/Q33KBiDriJY?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>React JS Full Course</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🐍 Python / Backend -->
+        <section class="domain">
+            <h2>🐍 Python / Backend</h2>
+            <div class="videos">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/_uQrJ0TkZlc?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Python for Beginners</h3>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/HGOBQPFzWKo?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Python Data Science Tutorial</h3>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/rfscVS0vtbw?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Python Crash Course</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🧠 Machine Learning & AI -->
+        <section class="domain">
+            <h2>🧠 Machine Learning & AI</h2>
+            <div class="videos">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/GwIo3gDZCVQ?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Machine Learning Full Course</h3>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/aircAruvnKk?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Neural Networks Made Easy</h3>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/UoC_O3HzsH0?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>K-Means Clustering Explained</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- ☁️ Cloud & DevOps -->
+        <section class="domain">
+            <h2>☁️ Cloud & DevOps</h2>
+            <div class="videos">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/iaBnucN6hpU?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>AWS Cloud for Beginners</h3>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/fqMOX6JJhGo?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Docker Full Course</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🕵️ Cybersecurity -->
+        <section class="domain">
+            <h2>🕵️ Cybersecurity</h2>
+            <div class="videos">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/inWWhr5tnEA?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Ethical Hacking Crash Course</h3>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/8dWL3wF_OMw?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Cybersecurity Fundamentals</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- 📊 Data Science -->
+        <section class="domain">
+            <h2>📊 Data Science</h2>
+            <div class="videos">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/ua-CiDNNj30?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Data Science Full Course</h3>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/xC-c7E5PK0Y?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Data Analysis with Pandas</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🧑‍🎨 UI/UX Design -->
+        <section class="domain">
+            <h2>🧑‍🎨 UI/UX Design</h2>
+            <div class="videos">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/3YMYgLZ3GJY?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>UI/UX Design for Beginners</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🧑‍💻 Java Programming -->
+        <section class="domain">
+            <h2>🧑‍💻 Java Programming</h2>
+            <div class="videos">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/grEKMHGYyns?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Java Full Course</h3>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/hBh_CC5y8-s?modestbranding=1&showinfo=0&rel=0&controls=1"
+                        allowfullscreen></iframe>
+                    <h3>Java OOP Concepts</h3>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 E-Learning Platform | Made with ❤️ using Django</p>
+    </footer>
+
+</body>
+
+</html>

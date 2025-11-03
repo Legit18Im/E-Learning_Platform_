@@ -1,0 +1,52 @@
+<!-- {% load static %} -->
+{% static 'css/about.css' %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - E-Learning Platform</title>
+
+    <!-- Link the CSS file  -->
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+</head>
+
+<body>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-container">
+            <h2>About E-Learning</h2>
+            <p>
+                E-Learning is an online learning platform dedicated to providing high-quality courses
+                for learners of all levels. Whether you want to enhance your skills, learn a new hobby,
+                or advance your career, we have courses tailored for you.
+            </p>
+
+            <!-- Cards Container -->
+            <div class="about-cards">
+                <div class="card">
+                    <h3>Expert Instructors</h3>
+                    <p>Learn from industry professionals and subject matter experts who guide you every step of the way.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Flexible Learning</h3>
+                    <p>Access courses anytime, anywhere, and learn at your own pace with our flexible online platform.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Certification</h3>
+                    <p>Receive certificates of completion to showcase your skills and boost your career prospects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

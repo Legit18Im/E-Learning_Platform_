@@ -1,0 +1,80 @@
+body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    background: #f8fafc;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: #eb5252;
+    color: white;
+    text-align: center;
+    padding: 30px 10px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+header p {
+    margin-top: 10px;
+    font-size: 1.1em;
+}
+
+/* Domain Section */
+.domain {
+    margin: 40px 20px;
+}
+
+.domain h2 {
+    border-left: 6px solid #eb5252;
+    padding-left: 10px;
+    color: #eb5252;
+    margin-bottom: 20px;
+}
+
+/* Grid Layout */
+.videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Video Card */
+.video-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.video-card:hover {
+    transform: scale(1.03);
+}
+
+.video-card iframe {
+    width: 100%;
+    height: 200px;
+    border: none;
+}
+
+.video-card h3 {
+    text-align: center;
+    padding: 12px;
+    font-size: 1em;
+    background: #f0f4f8;
+    margin: 0;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #007bff;
+    color: white;
+    font-size: 0.9em;
+    margin-top: 40px;
+}
