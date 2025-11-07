@@ -1,0 +1,201 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>E-Learning Platform</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    /* Add styling for the navbar profile pic */
+    .nav-profile-pic {
+        width: 36px;       
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-left: 15px;
+        border: 2px solid #ddd;
+    }
+    .navbar nav {
+        display: flex;
+        align-items: center; 
+    }
+    
+    /* --- NEW STYLES FOR STATS BAR PLACEMENT --- */
+    /* This overrides any previous positioning to ensure the stats bar is centered correctly */
+    .hero-container-wrapper {
+        position: relative;
+        margin-bottom: 25px; /* Adds space before the filter bar */
+    }
+    .stats-bar {
+        background: #fff;
+        padding: 30px 40px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        max-width: 900px; /* Adjusted width to match the screenshot */
+        margin-left: auto;
+        margin-right: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 20px;
+        text-align: center;
+        
+        /* Positioning it below the hero and centering */
+        position: absolute;
+        bottom: -50px; /* Pulls it up into the blue area */
+        left: 50%;
+        transform: translateX(-50%); /* Centers horizontally */
+    }
+    .stat-item {
+        border-right: 1px solid #eee;
+        padding: 0 20px;
+    }
+    .stat-item:last-child {
+        border-right: none;
+    }
+    .stat-item p {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #1d3557;
+        margin: 0;
+    }
+    .stat-item small {
+        font-size: 0.9rem;
+        color: #6c757d;
+        text-transform: uppercase;
+        font-weight: 500;
+        display: block;
+        margin-top: 5px;
+    }
+
+    /* Course card specific styles */
+    .course-thumbnail {
+        width: 100%;
+        height: 180px; 
+        object-fit: cover;
+        border-radius: 8px;
+    }
+    .course-link {
+        text-decoration: none;
+        color: inherit;
+    }
+    .course-link h3 { 
+        color: #1d3557;
+        text-align: center;
+        margin-top: 10px;
+    }
+    .no-thumbnail {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 180px;
+        background: #f0f0f0;
+        color: #888;
+        border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">E<span>Learning</span></div>
+    <nav>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'courses' %}">Courses</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'contact' %}">Contact</a>
+      <a href="{% url 'my_courses' %}">My Courses</a>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'cart' %}" class="cart-link">🛒 Cart</a>
+        <a href="{% url 'profile' %}">My Profile</a>
+        
+        {% if user.profile.role == 'instructor' %}
+          <a href="{% url 'instructor_dashboard' %}">Instructor Dashboard</a>
+        {% endif %}
+
+        <img src="{{ user.profile.image.url }}" class="nav-profile-pic" alt="Avatar">
+        <span class="welcome">Welcome, {{ user.username }} 👋</span>
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Signup</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <div class="hero-container-wrapper">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Learn Anytime, Anywhere 🚀</h1>
+        <p>Explore top-rated courses in Web Development, Python, Data Science, AI and more!</p>
+        <a href="{% url 'courses' %}" class="btn">Browse All Courses</a>
+      </div>
+    </section>
+    
+    <section class="stats-bar">
+      <div class="stat-item">
+          <p>{{ total_courses }}</p>
+          <small>Courses Available</small>
+      </div>
+      <div class="stat-item">
+          <p>{{ total_students }}</p>
+          <small>Students Enrolled</small>
+      </div>
+      <div class="stat-item">
+          <p>{{ avg_rating }}</p>
+          <small>Avg. Course Rating</small>
+      </div>
+    </section>
+  </div>
+  
+  <section class="filter-section" style="margin-top: 60px;"> <form method="get" class="filter-form">
+      <input type="text" name="search" placeholder="Search for courses..." value="{{ search }}">
+      <select name="category">
+        <option value="">All Categories</option>
+        <option value="Web Development" {% if category == "Web Development" %}selected{% endif %}>Web Development</option>
+        <option value="Data Science" {% if category == "Data Science" %}selected{% endif %}>Data Science</option>
+        <option value="Machine Learning" {% if category == "Machine Learning" %}selected{% endif %}>Machine Learning</option>
+        <option value="Python" {% if category == "Python" %}selected{% endif %}>Python</option>
+        <option value="UI/UX Design" {% if category == "UI/UX Design" %}selected{% endif %}>UI/UX Design</option>
+      </select>
+      <button type="submit" class="btn small">Search</button>
+    </form>
+  </section>
+
+  <section class="courses-section">
+    <h2>🔥 Featured Courses</h2>
+    <div class="course-grid">
+      {% for c in courses %}
+        <div class="course-card">
+          
+          <a href="{% url 'course_detail' c.id %}" class="course-link">
+            {% if c.thumbnail %}
+              <img src="{{ c.thumbnail.url }}" alt="{{ c.title }} thumbnail" class="course-thumbnail">
+            {% else %}
+              <div class="no-thumbnail"><p>No Thumbnail</p></div>
+            {% endif %}
+          </a>
+          
+          <a href="{% url 'course_detail' c.id %}" class="course-link">
+            <h3>{{ c.title }}</h3>
+          </a>
+          
+          <p>{{ c.description|truncatewords:20 }}</p>
+          <p><strong>Instructor:</strong> {{ c.instructor }}</p>
+          <p><strong>Price:</strong> ₹{{ c.price }}</p>
+          <form method="post" action="{% url 'add_to_cart' c.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn add-cart-btn">🛒 Add to Cart</button>
+          </form>
+        </div>
+      {% empty %}
+        <p class="no-results">No courses match your search.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 E-Learning Platform. All rights reserved.</p>
+  </footer>
+</body>
+</html>

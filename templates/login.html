@@ -1,84 +1,104 @@
 {% load static %}
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>E-Learning — Login / Signup</title>
+    <title>E-Learning — Login / Create Account</title>
     <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <style>
+        /* This makes your Django error messages look good */
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 15px;
+        }
+        .messages li {
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .messages li.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .messages li.success {
+            background: #d4edda;
+            color: #155724;
+        }
+    </style>
 </head>
 
 <body>
     <div class="container" role="main">
-        <!-- Left Panel -->
-        <section class="panel-left">
-            <h1>Welcome Back 👋</h1>
-            <p>Access your personalized E-Learning dashboard and continue your learning journey.</p>
+        <section class="panel-left" aria-hidden="false">
+             <h1>Welcome to ELearning</h1>
+             <p>Log in or sign up to start your learning journey.</p>
         </section>
 
-        <!-- Right Panel -->
         <section class="panel-right">
-            <div class="tabs" role="tablist">
-                <button class="tab active" id="tab-login" aria-selected="true">Log In</button>
-                <button class="tab" id="tab-signup" aria-selected="false">Sign Up</button>
+            <div class="tabs" role="tablist" aria-label="Authentication tabs">
+                <button class="tab {% if show_login %}active{% endif %}" id="tab-login" role="tab" aria-selected="true"
+                    aria-controls="panel-login">Log In</button>
+                <button class="tab {% if not show_login %}active{% endif %}" id="tab-signup" role="tab" aria-selected="false" aria-controls="panel-signup">Sign
+                    up</button>
             </div>
 
-            <!-- LOGIN FORM -->
-            <div id="panel-login" class="panel">
-                <form method="POST" action="{% url 'login' %}">
+            {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <div id="panel-login" class="panel" role="tabpanel" {% if not show_login %}hidden{% endif %}>
+                <form id="loginForm" method="POST" action="{% url 'login' %}">
                     {% csrf_token %}
-                    {% if messages %}
-                        <ul class="messages">
-                            {% for message in messages %}
-                                <li class="{{ message.tags }}">{{ message }}</li>
-                            {% endfor %}
-                        </ul>
-                    {% endif %}
+                    <label for="login-username">Username</label>
+                    <input id="login-username" type="text" name="username" placeholder="Your username" required />
 
-                    <label for="username">Username</label>
-                    <input id="username" type="text" name="username" placeholder="Enter your username" required />
+                    <label for="login-password">Password</label>
+                    <input id="login-password" type="password" name="password" placeholder="Your password" required />
 
-                    <label for="password">Password</label>
-                    <input id="password" type="password" name="password" placeholder="Your password" required />
-
-                    <button class="btn primary" type="submit">Log In</button>
-                    <div class="divider">or</div>
-
-                    <div class="socials">
-                        <button type="button" class="social-btn">Continue with Google</button>
-                        <button type="button" class="social-btn">Continue with Apple</button>
-                    </div>
-
-                    <p class="muted-sm" style="margin-top:12px">
-                        New here? <button type="button" class="btn ghost" id="to-signup">Create an account</button>
-                    </p>
+                    <button class="btn primary" type="submit" style="margin-top:12px">Log in</button>
                 </form>
             </div>
 
-            <!-- SIGNUP FORM -->
-            <div id="panel-signup" class="panel" hidden>
-                <form method="POST" action="{% url 'signup' %}">
+            <div id="panel-signup" class="panel" role="tabpanel" {% if show_login %}hidden{% endif %}>
+                <form id="signupForm" method="POST" action="{% url 'signup' %}">
                     {% csrf_token %}
                     <label for="signup-username">Username</label>
                     <input id="signup-username" type="text" name="username" placeholder="Choose a username" required />
 
-                    <label for="signup-password">Password</label>
-                    <input id="signup-password" type="password" name="password" placeholder="Create password" required />
-
-                    <label for="signup-confirm">Confirm Password</label>
-                    <input id="signup-confirm" type="password" name="confirm_password" placeholder="Re-enter password" required />
-
-                    <button class="btn primary" type="submit">Sign Up</button>
-                    <div class="divider">or</div>
-                    <div class="socials">
-                        <button type="button" class="social-btn">Continue with Google</button>
-                        <button type="button" class="social-btn">Continue with Apple</button>
+                    <div class="row">
+                        <div class="col">
+                            <label for="signup-password">Password</label>
+                            <input id="signup-password" type="password" name="password"
+                                placeholder="Create password" required minlength="6" />
+                        </div>
+                        <div class="col">
+                            <label for="signup-password-confirm">Confirm</label>
+                            <input id="signup-password-confirm" type="password" name="confirm_password"
+                                placeholder="Re-type password" required minlength="6" />
+                        </div>
                     </div>
+
+                    <label for="role">Register As:</label>
+                    <select name="role" id="role" required>
+                        <option value="student" selected>Student</option>
+                        <option value="instructor">Instructor</option>
+                    </select>
+
+                    <button class="btn primary" type="submit">Sign up</button>
                 </form>
             </div>
 
             <footer>
-                © 2025 E-Learning | Designed for modern education.
+                By continuing, you agree to our terms.
             </footer>
         </section>
     </div>
@@ -86,27 +106,22 @@
     <script>
         const tabLogin = document.getElementById('tab-login');
         const tabSignup = document.getElementById('tab-signup');
-        const panelLogin = document.getElementById('panel-login');
-        const panelSignup = document.getElementById('panel-signup');
-        const toSignup = document.getElementById('to-signup');
 
-        function togglePanel(showSignup) {
-            if (showSignup) {
-                panelLogin.hidden = true;
-                panelSignup.hidden = false;
-                tabSignup.classList.add('active');
-                tabLogin.classList.remove('active');
+        function showPanel(which) {
+            if (which === 'login') {
+                window.history.pushState(null, '', '/login/');
             } else {
-                panelLogin.hidden = false;
-                panelSignup.hidden = true;
-                tabLogin.classList.add('active');
-                tabSignup.classList.remove('active');
+                window.history.pushState(null, '', '/signup/');
             }
+            // Reload the page. Django's view will show the correct tab.
+            window.location.reload();
         }
 
-        tabLogin.addEventListener('click', () => togglePanel(false));
-        tabSignup.addEventListener('click', () => togglePanel(true));
-        toSignup.addEventListener('click', () => togglePanel(true));
+        tabLogin.addEventListener('click', () => showPanel('login'));
+        
+        // --- ✅ SYNTAX ERROR FIXED HERE ---
+        tabSignup.addEventListener('click', () => showPanel('signup')); 
     </script>
 </body>
+
 </html>

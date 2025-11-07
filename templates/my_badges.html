@@ -1,0 +1,98 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My Badges - E-Learning</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    .badges-page-container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .badges-page-container h1 {
+      color: #1d3557;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 30px;
+    }
+    .badge-gallery {
+      display: grid;
+      /* Creates a responsive grid: 
+         - 5 columns on large screens
+         - 3 columns on medium screens
+         - 2 columns on small screens
+      */
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+    }
+    .badge-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 25px 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .badge-card:hover {
+      transform: translateY(-5px);
+    }
+    .badge-card img {
+      width: 120px;  /* Larger image */
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+    .badge-card h3 {
+      font-size: 1.2rem;
+      color: #1d3557;
+      margin: 0 0 5px 0;
+    }
+    .badge-card p {
+      font-size: 0.9rem;
+      color: #666;
+      margin: 0;
+    }
+    .no-badges {
+      font-size: 1.2rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">E<span>Learning</span></div>
+    <nav>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'courses' %}">Courses</a>
+      <a href="{% url 'cart' %}">🛒 Cart</a>
+      <a href="{% url 'my_courses' %}">My Courses</a>
+      <a href="{% url 'profile' %}" class="active">My Profile</a>
+      <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </nav>
+  </header>
+
+  <div class="badges-page-container">
+    <h1>My Badges 🏅</h1>
+
+    <div class="badge-gallery">
+      {% for user_badge in user_badges %}
+        <div class="badge-card">
+          <img src="{{ user_badge.badge.image.url }}" alt="{{ user_badge.badge.name }}">
+          <h3>{{ user_badge.badge.name }}</h3>
+          <p>{{ user_badge.badge.description }}</p>
+        </div>
+      {% empty %}
+        <p class="no-badges">You haven't earned any badges yet. Complete a course to get your first one!</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 E-Learning Platform. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
