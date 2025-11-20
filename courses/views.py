@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.db.models import Sum, Count, Avg
 from django.db.models import Q # For OR filtering
 from decimal import Decimal
+from django.http import JsonResponse # <-- ADD THIS IMPORT
 
 # --- Model & Form Imports ---
 from .models import Course, Cart, Enrollment, Section, Lesson, LessonProgress, Review
@@ -445,3 +446,38 @@ def delete_course_view(request, course_id):
         return redirect('instructor_dashboard')
 
     return render(request, 'delete_course_confirm.html', {'course': course})
+
+
+# --- ✅ NEW CHATBOT VIEW (The "Brain") ---
+
+def chatbot_response_view(request):
+    # Get the user's message from the 'message' parameter
+    user_message = request.GET.get('message', '').lower()
+    
+    # This is our rule-based "brain". We'll set a default response first.
+    response_message = "I'm sorry, I don't understand that. You can ask me about 'courses', 'pricing', 'badges', or 'passwords'."
+
+    # --- Define the rules ---
+    if 'hello' in user_message or 'hi' in user_message:
+        response_message = "Hello! How can I help you today? You can ask about courses, pricing, or your account."
+    
+    elif 'password' in user_message or 'reset' in user_message:
+        response_message = "You can reset your password by going to the login page and clicking 'Forgot Password'. If you are logged in, you can change it on your 'My Profile' page."
+    
+    elif 'price' in user_message or 'cost' in user_message or 'how much' in user_message:
+        response_message = "You can see the prices for all available courses on our 'Courses' page. Just add a course to your cart to begin!"
+    
+    elif 'enroll' in user_message or 'buy' in user_message:
+        response_message = "It's easy to enroll! Just find a course you like, click 'Add to Cart', and then go to your cart to check out."
+    
+    elif 'badges' in user_message or 'rewards' in user_message:
+        response_message = "You can earn badges by completing 100% of a course. You can see all your earned badges on your 'My Profile' page."
+    
+    elif 'instructor' in user_message or 'teach' in user_message:
+        response_message = "If you are an instructor, you can upload and manage your courses from your 'Instructor Dashboard'. You can sign up as an instructor on the 'Signup' page."
+
+    elif 'bye' in user_message or 'thanks' in user_message or 'thank you' in user_message:
+        response_message = "You're welcome! Have a great day."
+
+    # Send the chosen response back as JSON
+    return JsonResponse({'response': response_message})

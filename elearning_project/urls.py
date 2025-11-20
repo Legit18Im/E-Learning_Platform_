@@ -41,9 +41,6 @@ urlpatterns = [
     path('profile/', course_views.profile_view, name='profile'),
     path('profile/edit/', user_views.edit_profile_view, name='edit_profile'),
     path('profile/change-password/', user_views.change_password_view, name='change_password'),
-    
-    # --- ✅ NEW: My Badges URL ---
-    # This is the new page to show all earned badges
     path('profile/my-badges/', user_views.my_badges_view, name='my_badges'),
 
     # --- Instructor URLs ---
@@ -51,6 +48,9 @@ urlpatterns = [
     path('instructor/upload/', course_views.upload_course_view, name='upload_course'),
     path('instructor/edit-course/<int:course_id>/', course_views.edit_course_view, name='edit_course'),
     path('instructor/delete-course/<int:course_id>/', course_views.delete_course_view, name='delete_course'),
+
+    # --- ✅ NEW CHATBOT URL ---
+    path('chatbot-response/', course_views.chatbot_response_view, name='chatbot_response'),
 ]
 
 # This part handles media (profile pics, course videos)
